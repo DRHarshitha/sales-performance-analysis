@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="sales_analysis.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="652"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="orders_items" custom_title="0" dock_id="1" table="4,12:mainorders_items"/><dock_state state="000000ff00000000fd0000000100000002000001aa000002a6fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000000001aa000001aa00ffffff000001aa0000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Customers1" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="93"/><column index="2" value="179"/><column index="3" value="93"/><column index="4" value="62"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="orders" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="55"/><column index="2" value="70"/><column index="3" value="77"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="orders_items" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="117"/><column index="2" value="124"/><column index="3" value="78"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="products" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="124"/><column index="2" value="124"/><column index="3" value="93"/><column index="4" value="300"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">CREATE TABLE products (
+    product_id TEXT PRIMARY KEY,
+    product_name TEXT,
+    category TEXT,
+    sub_category TEXT
+);
+</sql><sql name="SQL 3*">DROP TABLE products;
+</sql><sql name="SQL 4*">CREATE TABLE order_items (
+    order_id TEXT,
+    product_id TEXT,
+    sales REAL
+);
+</sql><sql name="SQL 5*">DELETE FROM customers;
+</sql><sql name="SQL 6*">DROP TABLE customers;
+</sql><sql name="SQL 7*">SELECT COUNT(*) FROM customers;
+SELECT COUNT(*) FROM products;
+SELECT COUNT(*) FROM orders;
+SELECT COUNT(*) FROM orders_items;
+</sql><sql name="SQL 8*">SELECT * FROM customers LIMIT 5;
+</sql><sql name="SQL 9*">SELECT * FROM products LIMIT 5;
+</sql><sql name="SQL 10*">SELECT * FROM orders LIMIT 5;
+</sql><sql name="SQL 11*">SELECT * FROM orders_items LIMIT 5;
+</sql><sql name="SQL 12*">SELECT 
+    ROUND(SUM(sales), 2) AS total_revenue
+FROM orders_items;
+</sql><sql name="SQL 13*">SELECT 
+    c.region,
+    ROUND(SUM(oi.sales), 2) AS revenue
+FROM orders_items oi
+JOIN orders o ON oi.order_id = o.order_id
+JOIN customers c ON o.customer_id = c.customer_id
+GROUP BY c.region
+ORDER BY revenue DESC;
+</sql><sql name="SQL 14*">PRAGMA table_info(orders_items);
+</sql><current_tab id="12"/></tab_sql></sqlb_project>

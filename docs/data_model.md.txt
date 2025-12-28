@@ -1,0 +1,27 @@
+# Data Model Design
+
+This project uses a relational data model to represent sales transactions.
+
+## Tables
+
+### 1. Customers
+- customer_id: Unique identifier for each customer
+- customer_name: Name of the customer
+- region: Geographic region of the customer
+- age: Customer age
+
+### 2. Products
+- product_id: Unique identifier for each product
+- product_name: Name of the product
+- category: Product category
+- price: Unit price of the product
+
+### 3. Orders
+- order_id: Unique identifier for each order
+- customer_id: References the customer who placed the order
+- order_date: Date when the order was placed
+
+### 4. Order_Items
+- order_id: References the order
+- product_id: References the product
+- quantity: Number of units purchased

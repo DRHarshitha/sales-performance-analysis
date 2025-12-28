@@ -1,0 +1,11 @@
+# Sales Performance & Revenue Analysis
+
+## Problem Statement
+Businesses generate large amounts of sales data, but without proper analysis, it is difficult to
+understand revenue trends, product performance, and regional demand.
+
+The objective of this project is to analyze sales data to:
+- Identify revenue trends over time
+- Determine top-performing and low-performing products
+- Analyze regional sales performance
+- Provide actionable insights to support business decision-making
